@@ -1,0 +1,12 @@
+# 改行は LF に固定する（Windows の core.autocrlf=true でも取り出すときに CRLF へ変えない）。
+# 埋め込むマイグレーションの SQL は中身のチェックサムで検査するため、改行が変わると既存の DB で起動できなくなる。
+* text=auto eol=lf
+
+# バイナリ（改行の変換をしない）
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.xlsx binary

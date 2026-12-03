@@ -1,0 +1,109 @@
+# ============================================================
+#  設定ファイルの見本
+#  実際に使うときは config.yaml という名前でコピーして編集してください。
+#
+#  本番の配置先: %ProgramData%\Gyomu\config\config.yaml
+#  開発時の配置先: リポジトリ直下の config.yaml（.gitignore 済み）
+#
+#  ※ このファイルにパスワードや API キーの実値を書かないでください。
+#     秘密情報は環境変数（.env.example を参照）から読み込みます。
+# ============================================================
+
+# ---------- 製品の見た目の名前 ----------
+# ここを変えて再起動するだけで、画面・タブ・帳票の表示名がすべて変わります。
+# 再ビルドは不要です。空にすると branding.json の値が使われます。
+branding:
+  display_name: "FreeGroupWare"      # 正式名称が決まったらここを書き換える
+  short_name: "FreeGroupWare"        # 幅が狭い場所で使う短い名前
+  theme_color: "#1f6f3f"
+
+# ---------- ネットワーク ----------
+network:
+  # 待ち受けポート。子機からは http://<親機のIP>:<port> でアクセスします。
+  port: 8765
+
+  # 公開範囲
+  #   localhost … 親機のみ（既定・安全）
+  #   lan       … 社内LANの子機からも接続できる
+  # ※ lan にするのは、管理画面で危険性の説明を読んだうえで管理者が判断してください。
+  # ※ 社外公開・ルーターのポート開放は行いません。
+  expose: "localhost"
+
+  # LAN公開時に、親機と同じサブネット以外からの接続を拒否する（推奨: true）
+  restrict_to_local_subnet: true
+
+  # 将来のローカルHTTPS対応用。現在は未実装のため false 固定。
+  https_enabled: false
+
+# ---------- セッション ----------
+session:
+  # ログイン状態の有効時間（分）。操作するたびに延長されます。
+  idle_timeout_minutes: 720      # 12時間
+
+  # 連続ログイン失敗でロックするまでの回数
+  max_login_failures: 5
+
+  # ロックが解除されるまでの時間（分）
+  lockout_minutes: 15
+
+# ---------- データの保存先 ----------
+# 未指定なら %ProgramData%\Gyomu\ 配下が使われます。
+# 環境変数 GYOMU_DATA_DIR でも上書きできます（開発・検証で便利）。
+storage:
+  data_dir: ""
+  backup_dir: ""
+
+  # 添付ファイルの上限（MB）と許可する拡張子
+  attachment_max_mb: 20
+  attachment_allowed_ext:
+    - ".pdf"
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".gif"
+    - ".xlsx"
+    - ".xls"
+    - ".docx"
+    - ".doc"
+    - ".csv"
+    - ".txt"
+    - ".zip"
+
+# ---------- バックアップ ----------
+backup:
+  enabled: true
+  # 毎日この時刻に自動バックアップ（24時間表記 HH:MM）
+  daily_at: "22:00"
+  # 世代を残す決まり（毎日・毎週・毎月にいくつ残すか）。
+  # 変わっていないファイルは世代どうしで共有するため、世代を増やしても、増えるのは主にデータベースの写しの分です。
+  # 画面の「世代を残す決まり」で決めたら、そちらが優先します。
+  retention:
+    daily: 7
+    weekly: 4
+    monthly: 3
+  # 前の形式（1 つのファイルの書庫）だけで作るときに残す数（ふだんは使いません）
+  keep_generations: 14
+  # バックアップを暗号化する（パスフレーズは管理画面で設定します）
+  encrypt: false
+
+# ---------- 会社の既定値 ----------
+# 初回セットアップの初期値です。以後は「設定」の「会社情報」で変更します。
+company_defaults:
+  timezone: "Asia/Tokyo"
+  currency: "JPY"
+  date_format: "YYYY/MM/DD"
+
+# ---------- 受け取るファイルのウイルス検査 ----------
+# 添付・共有資料・復元で戻すファイルは、受け取る前にこの PC の検査器で調べます。
+# 検査器が無い・止まっている・時間切れのときは、ファイルを受け付けません（検査を省く設定はありません）。
+file_scan:
+  #   defender … Microsoft Defender（既定）
+  #   command  … ほかのウイルス対策ソフトの検査の命令（name・command・args なども書きます）
+  scanner: "defender"
+
+# ---------- ログ ----------
+log:
+  # debug / info / warn / error
+  level: "info"
+  # 保持日数
+  keep_days: 30

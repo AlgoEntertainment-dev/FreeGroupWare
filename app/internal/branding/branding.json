@@ -1,0 +1,25 @@
+{
+  "$comment": [
+    "製品名を変えるときはこのファイルだけを編集する。",
+    "display_name / short_name は再ビルド不要（config.yaml でも上書きできる）。",
+    "setup_name / install_dir_name はインストーラのビルド時に使うため再ビルドが必要。",
+    "技術識別子（exe名 gyomu.exe / データフォルダ %ProgramData%\\Gyomu / Cookie名）は",
+    "ここでは変更できない。意図的な設計。",
+    "install_dir_name（%ProgramFiles% 配下。「会社\\製品」の 2 段）と vendor_dir_name / product_dir_name（はじめての起動で勧める",
+    "業務データの保存場所 %ProgramData%\\会社\\製品\\data）は、新しく入れるときだけ使う。一度決めた保存場所は記録で持つため、",
+    "名前を変えても既存のデータは動かない。"
+  ],
+
+  "display_name": "FreeGroupWare",
+  "short_name": "FreeGroupWare",
+  "tagline": "小さな会社のための業務管理",
+  "copyright": "",
+  "support_url": "",
+  "theme_color": "#1f6f3f",
+
+  "setup_name": "FreeGroupWare_Setup",
+  "install_dir_name": "AlgoEntertainment\\FreeGroupWare",
+  "vendor_dir_name": "AlgoEntertainment",
+  "product_dir_name": "FreeGroupWare",
+  "publisher": "AlgoEntertainment"
+}

@@ -1,0 +1,45 @@
+# ビルド成果物
+/dist/
+/app/web/dist/*
+!/app/web/dist/.gitkeep
+/app/web/dist-demo/
+/app/web/node_modules/
+*.exe
+*.syso
+
+# 日本語PDF用のフォントは同梱する（再配布可・実行時ダウンロード不要）
+# app/internal/assets/fonts/ipaexg.ttf は追跡対象。除外しないこと。
+
+# ローカル設定・秘密情報（絶対にコミットしない）
+.env
+.env.local
+config.yaml
+
+# ローカルデータ（業務データ）
+*.db
+*.db-wal
+*.db-shm
+/data/
+/backups/
+/logs/
+/testdata/tmp/
+
+# 開発の道具（Claude Code）: プロジェクト専用のサブエージェント（.claude/agents/）だけを入れる
+/.claude/worktrees/
+/.claude/settings.local.json
+
+# エディタ・OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.swp
+
+# Go
+/vendor/
+
+# tsc -b の増分ビルドの控え（ビルドのたびに書き換わる。追跡しない）
+/app/web/tsconfig.tsbuildinfo
+
+# ブラウザで見ながら直すときの、この PC だけの起動の設定（人によって場所が違う）
+.claude/launch.json
